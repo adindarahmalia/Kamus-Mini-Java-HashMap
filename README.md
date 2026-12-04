@@ -31,7 +31,7 @@ Kamus-Mini-Java-HashMap/
 ## Cara Menjalankan Aplikasi
 1. *Clone* repository ini ke komputer lokal:
    ```bash
-   git clone [https://github.com/adindarahmalia/Kamus-Mini-Java-HashMap.git](https://github.com/adindarahmalia/Kamus-Mini-Java-HashMap.git)
+   git clone https://github.com/adindarahmalia/Kamus-Mini-Java-HashMap.git
    ```
 2. Buka folder proyek menggunakan **IntelliJ IDEA** (atau IDE Java lainnya).
 3. Buka file `src/Main.java`, lalu klik tombol **Run (`▶`)** pada method `main`.
