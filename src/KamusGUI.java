@@ -41,11 +41,11 @@ public class KamusGUI extends JFrame {
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
         headerPanel.setBorder(new EmptyBorder(18, 24, 18, 24));
 
-        JLabel lblJudul = new JLabel("Kamus Mini 2 Arah");
+        JLabel lblJudul = new JLabel("Kamus Mini");
         lblJudul.setFont(new Font("Segoe UI", Font.BOLD, 20));
         lblJudul.setForeground(Color.WHITE);
 
-        JLabel lblSubjudul = new JLabel("Terjemahkan kosakata Inggris ↔ Indonesia secara instan");
+        JLabel lblSubjudul = new JLabel("Terjemahkan 410+ kosakata Inggris ↔ Indonesia secara instan");
         lblSubjudul.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         lblSubjudul.setForeground(new Color(219, 234, 254));
 
@@ -84,7 +84,7 @@ public class KamusGUI extends JFrame {
         formPanel.add(cmbMode, gbc);
 
         // Label "Kata"
-        lblKata = new JLabel("Kata (Bahasa Inggris)");
+        lblKata = new JLabel("Kata");
         lblKata.setFont(new Font("Segoe UI", Font.BOLD, 13));
         lblKata.setForeground(TEXT_DARK);
         gbc.gridy = 2;
@@ -99,7 +99,7 @@ public class KamusGUI extends JFrame {
         formPanel.add(txtKata, gbc);
 
         // Label "Terjemahan"
-        lblTerjemahan = new JLabel("Terjemahan (Bahasa Indonesia)");
+        lblTerjemahan = new JLabel("Terjemahan");
         lblTerjemahan.setFont(new Font("Segoe UI", Font.BOLD, 13));
         lblTerjemahan.setForeground(TEXT_DARK);
         gbc.gridy = 4;
@@ -160,26 +160,17 @@ public class KamusGUI extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
         // ================= 4. EVENT HANDLERS =================
-        // Ubah label petunjuk secara dinamis saat mode bahasa diganti
         cmbMode.addActionListener(e -> {
-            if (cmbMode.getSelectedIndex() == 0) {
-                lblKata.setText("Kata (Bahasa Inggris)");
-                lblTerjemahan.setText("Terjemahan (Bahasa Indonesia)");
-            } else {
-                lblKata.setText("Kata (Bahasa Indonesia)");
-                lblTerjemahan.setText("Terjemahan (Bahasa Inggris)");
-            }
             txtKata.setText("");
             txtTerjemahan.setText("");
             txtKata.requestFocus();
         });
 
-        // Logika penerjemahan 2 arah
         ActionListener aksiTerjemahkan = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 try {
-                    String input = txtKata.getText().trim();
+                    String input = txtKata.getText();
                     String hasil;
                     if (cmbMode.getSelectedIndex() == 0) {
                         hasil = kamusService.cariTerjemahan(input);
